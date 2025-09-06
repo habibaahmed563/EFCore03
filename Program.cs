@@ -1,18 +1,20 @@
 ﻿using EFCore03.Context;
+using EFCore03.Entity;
 
 namespace EFCore03
 {
     internal class Program
     {
-        static void Main(string[] args)
+        static void Main()
         {
 
+            #region First Example
             // 3 Ways To Create Schema
             // 1. TPC  : Table per Class
             // 2. TPH  : Table per Hierarchy
             // 3. TPCC : Table per Concert Class
 
-            using AppDbContext context = new AppDbContext();
+            //using AppDbContext context = new AppDbContext();
 
             //FullTimeEmployee fullTime = new FullTimeEmployee()
             //{
@@ -84,7 +86,51 @@ namespace EFCore03
 
             //var result = context.FullTimeEmployees.FirstOrDefault(E => E.Id == 1);
 
-            //Console.WriteLine(result.Name);
+            //Console.WriteLine(result.Name); 
+            #endregion
+
+            using AppDbContext context = new AppDbContext();
+
+            var department = new List<Department>()
+            {
+               new Department() {Name = "HR"},
+               new Department() {Name = "PR"},
+               new Department() {Name = "IT"},
+
+            };
+            var employees = new List<Employee02>()
+            {
+                new Employee02() {Name = "Ahmed Ali",Address = "Cairo",Age = 29,Salary = 12000,DeptId = 100 },
+                new Employee02() {Name = "Omar Ali",Address = "Giza",Age = 32,Salary = 15000,DeptId = 100 },
+                new Employee02() {Name = "Mona Ali",Address = "Cairo",Age = 25,Salary = 13000,DeptId = 100 },
+                new Employee02() {Name = "Ahmed Khaled",Address = "Nasr City",Age = 30,Salary = 17000,DeptId = 200 },
+                new Employee02() {Name = "Mariam Ahmed",Address = "Alex",Age = 24,Salary = 10000,DeptId = 300 },
+                new Employee02() {Name = "Mohamed Ali",Address = "Cairo",Age = 33,Salary = 18000,DeptId = 100 },
+            };
+
+            //context.Departments.AddRange(department);
+            //context.employees.AddRange(employees);
+            //context.SaveChanges();
+
+            //context.employees.FirstOrDefault(E => E.Id == 10);
+
+            //Console.WriteLine(employees?.Id ?? 0);
+            //Console.WriteLine(employees?.Name ?? "NA");
+            //Console.WriteLine(employees?.Address ??"NA");
+            //Console.WriteLine(employees?.Salary ??"NA");
+            //Console.WriteLine(employees?.HiringDate?? DateTime.Now);
+
+            //context.Department.FirstOrDefault(D => D.Id == 100);
+
+            // Note : EF Core Don't Loading Any Navigational Property
+
+            // EF Core Loading Navigational Property 
+            // 1. Explicit Loading
+            // 2. Eager Loading 
+            // 3. Lazing Loading 
+
+
+
         }
     }
 }
