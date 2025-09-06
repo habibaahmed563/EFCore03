@@ -112,7 +112,7 @@ namespace EFCore03
             //context.employees.AddRange(employees);
             //context.SaveChanges();
 
-            //context.employees.FirstOrDefault(E => E.Id == 10);
+            //var result = context.employees.FirstOrDefault(E => E.Id == 10);
 
             //Console.WriteLine(employees?.Id ?? 0);
             //Console.WriteLine(employees?.Name ?? "NA");
@@ -129,7 +129,46 @@ namespace EFCore03
             // 2. Eager Loading 
             // 3. Lazing Loading 
 
+            #region 1. Explicit Loading
+            // 1. Explicit Loading 
 
+            //var result = context.employees.FirstOrDefault(E => E.Id == 10);
+
+            //context.Entry(employee).Reference("WorkFor").Load();
+            //context.Entry(employee).Reference(nameof(Employee.WorkFor)).Load();
+
+            //Console.WriteLine(employees?.Id ?? 0);
+            //Console.WriteLine(employees?.Name ?? "NA");
+            //Console.WriteLine(employees?.Address ??"NA");
+            //Console.WriteLine(employees?.Salary ??"NA");
+            //Console.WriteLine(employees?.HiringDate?? DateTime.Now);
+
+            //var department = context.Department.FirstOrDefault(D => D.Id == 100);
+            //context.Entry(department).Collection(D => D.Employees).Load(); // explicit Loading 
+
+            //Console.WriteLine(department.Name);
+            //foreach(var item in department.Employee)
+            //{
+            //    Console.WriteLine(item.Name);
+            //} 
+            #endregion
+
+            // 2. Eager Loading 
+
+            //var employee = context.employees.Include(E=>E.WorkFor).FirstOrDefault(E => E.Id == 10);
+
+            //Console.WriteLine(employees?.Id ?? 0);
+            //Console.WriteLine(employees?.Name ?? "NA");
+            //Console.WriteLine(employees?.Address ??"NA");
+            //Console.WriteLine(employees?.Salary ??"NA");
+            //Console.WriteLine(employees?.HiringDate?? DateTime.Now);
+
+            //var department = context.Department.Include(D=>D.Employee).FirstOrDefault(D => D.Id == 100);
+
+            //Console.WriteLine(department.Name);
+            //foreach(var item in department.Employee)
+            //{
+            //    Console.WriteLine(item.Name);
 
         }
     }
